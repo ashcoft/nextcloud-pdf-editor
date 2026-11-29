@@ -75,9 +75,12 @@ jobs:
         env:
           CYPRESS_INSTALL_BINARY: 0
         run: |
-          # NOTE: Cannot use --frozen-lockfile because pnpm audit --fix
-          # modifies package.json overrides which requires lockfile regeneration
-          pnpm install
+          # `pnpm audit --fix` adds the needed overrides to
+          # pnpm-workspace.yaml, which leaves the lockfile out of step. A bare
+          # `pnpm install` does not fix that: on CI (CI=true) pnpm implies a
+          # frozen install and aborts with ERR_PNPM_LOCKFILE_CONFIG_MISMATCH, so
+          # the regeneration has to be requested explicitly.
+          pnpm install --no-frozen-lockfile
           pnpm run --if-present build
 
       - name: Create Pull Request
