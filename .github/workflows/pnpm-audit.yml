@@ -75,10 +75,21 @@ jobs:
         env:
           CYPRESS_INSTALL_BINARY: 0
         run: |
-          # NOTE: Cannot use --frozen-lockfile because pnpm audit --fix
-          # modifies package.json overrides which requires lockfile regeneration
-          pnpm install
+          # `pnpm audit --fix` only records the needed overrides in
+          # pnpm-workspace.yaml; the lockfile still holds the old resolution.
+          # `--lockfile-only` re-resolves and writes those overrides into the
+          # lockfile without installing. A plain `pnpm install` cannot do that
+          # here: on CI (CI=true) pnpm implies a frozen install and aborts with
+          # ERR_PNPM_LOCKFILE_CONFIG_MISMATCH. The frozen install that follows
+          # is then verified against the lockfile the pull request commits.
+          pnpm install --lockfile-only
+          pnpm install --frozen-lockfile
           pnpm run --if-present build
+
+          # Fail loudly rather than opening a pull request that claims a fix it
+          # did not make: when no patched release exists, `--fix` adds nothing
+          # and the audit still reports the advisory.
+          pnpm audit
 
       - name: Create Pull Request
         if: steps.checkout.outcome == 'success'
