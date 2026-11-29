@@ -1,3 +1,11 @@
+## [1.3.1](https://github.com/ashcoft/nextcloud-pdf-editor/compare/v1.3.0...v1.3.1) (2026-11-29)
+
+### Bug Fixes
+
+* **ci:** regenerate the lockfile after pnpm audit --fix ([1ac3d2e](https://github.com/ashcoft/nextcloud-pdf-editor/commit/1ac3d2e422bc4acdf7faa050a3e1a966a03d9f0f))
+* **ci:** regenerate the lockfile with --lockfile-only and verify the audit ([a5315e5](https://github.com/ashcoft/nextcloud-pdf-editor/commit/a5315e5f2b33f5a79fcf26bee3910ef154ca0f8a))
+* **ci:** regenerate the lockfile with pnpm dedupe after audit --fix ([07fb6d4](https://github.com/ashcoft/nextcloud-pdf-editor/commit/07fb6d4fefcb7d9c0b774e9ffa045d11a0a12bbc))
+
 # [1.3.0](https://github.com/ashcoft/nextcloud-pdf-editor/compare/v1.2.0...v1.3.0) (2026-11-24)
 
 ### Bug Fixes
