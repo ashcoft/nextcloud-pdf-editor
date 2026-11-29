@@ -11,6 +11,7 @@ minimumReleaseAge: 0
 # pick core 8, and jest stops stripping TypeScript.
 overrides:
   '@babel/core': '^8.0.0'
+  glob@>=9.0.0 <=14.0.1: ^14.0.2
   # Security: minimatch < 11.0.1 has a globparts amplification DoS
   # (GHSA-g3hv-75wg-m249). Only the 11.x line is patched, and the consumers
   # that pull it in (webdav, glob, eslint, test-exclude) pin ^9/^10, so the
