@@ -55,8 +55,15 @@ install:
 #
 # The embedded editor is a vendored third-party build, so it is fetched (and
 # checksum-verified) before webpack runs rather than compiled here.
-build:
+build: pdfcraft
 	pnpm run build
+
+# The vendored editor is generated, not committed: upstream's web module is
+# larger than GitHub's 100 MB per-file limit. Skipped when the bundle is
+# already on disk so an ordinary rebuild does not re-download it.
+.PHONY: pdfcraft
+pdfcraft:
+	@test -f pdfcraft/index.html || bash scripts/fetch-pdfcraft.sh
 
 # === Cleanup ===
 clean:
