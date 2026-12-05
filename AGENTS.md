@@ -98,10 +98,12 @@ The editor is PdfCraft's web build, embedded in a same-origin iframe; it is not 
 
 ### The vendored editor
 
-`pdfcraft/` is a vendored third-party build, fetched and committed. It is **not** source to edit:
-regenerate it with `scripts/fetch-pdfcraft.sh`, which pins the version and verifies the release
-checksum. To upgrade, run `scripts/bump-pdfcraft.sh`, which rewrites `PDFCRAFT_VERSION` and
-`PDFCRAFT_SHA256` together, re-runs the fetcher, and then confirm the e2e test still passes.
+`pdfcraft/` is a vendored third-party build, fetched rather than committed. It is **not** source to
+edit: `scripts/fetch-pdfcraft.sh` writes it from the release pinned by `PDFCRAFT_VERSION`, verifying
+`PDFCRAFT_SHA256`, and `make build` runs that when the bundle is absent. The tree is not committed
+because upstream's web module is larger than GitHub's 100 MB per-file limit. To upgrade, run
+`scripts/bump-pdfcraft.sh`, which rewrites the pin, re-runs the fetcher, and then confirm the e2e
+test still passes.
 
 Because the pin is a shell variable rather than a package dependency, neither Renovate nor Dependabot
 can see it. `.github/workflows/pdfcraft-update.yml` runs `scripts/bump-pdfcraft.sh` on a schedule
