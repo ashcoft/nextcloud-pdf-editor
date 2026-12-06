@@ -9,6 +9,9 @@ build_dir := build/artifacts
 app_dir := $(build_dir)/$(app_id)
 info_xml := appinfo/info.xml
 
+# The pin the bundle must match, so a changed pin re-fetches it.
+PDFCRAFT_VERSION := $(shell sed -n 's/^PDFCRAFT_VERSION="\([^"]*\)"/\1/p' scripts/fetch-pdfcraft.sh | head -1)
+
 # === Version Bumping (used by semantic-release) ===
 # Usage: make bump-version VERSION=x.x.x
 bump-version: bump-info-xml bump-package-json
@@ -63,7 +66,7 @@ build: pdfcraft
 # already on disk so an ordinary rebuild does not re-download it.
 .PHONY: pdfcraft
 pdfcraft:
-	@test -f pdfcraft/index.html || bash scripts/fetch-pdfcraft.sh
+	@test -f pdfcraft/index.html && ls pdfcraft/*_bg.wasm >/dev/null 2>&1 && test "$$(cat pdfcraft/.pdfcraft-version 2>/dev/null)" = "$(PDFCRAFT_VERSION)" || bash scripts/fetch-pdfcraft.sh
 
 # === Cleanup ===
 clean:

@@ -28,6 +28,9 @@ test-results/
 # limit, so the pin in that script is what records what ships.
 /pdfcraft/
 
+# Lock that serializes concurrent PdfCraft fetches
+/.pdfcraft.lock
+
 # PHP CS Fixer cache
 .php-cs-fixer.cache
 

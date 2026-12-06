@@ -59,6 +59,10 @@ jobs:
             echo "::error::the pinned release contains no *_bg.wasm module"
             exit 1
           fi
+          if find pdfcraft -name '*_bg.wasm' -size 0 -print -quit | grep -q .; then
+            echo "::error::the pinned release contains an empty *_bg.wasm module"
+            exit 1
+          fi
 
           echo "The pinned PdfCraft release downloads, verifies, and installs."
 
