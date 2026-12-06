@@ -1,3 +1,9 @@
+# [1.5.0](https://github.com/ashcoft/nextcloud-pdf-editor/compare/v1.4.2...v1.5.0) (2026-12-06)
+
+### Bug Fixes
+
+* **deps:** update PdfCraft to 0.23.2 ([6107040](https://github.com/ashcoft/nextcloud-pdf-editor/commit/610704072edab66884e8634f319f38d74ccf5450))
+
 ## [1.4.2](https://github.com/ashcoft/nextcloud-pdf-editor/compare/v1.4.1...v1.4.2) (2026-12-06)
 
 ### Bug Fixes
