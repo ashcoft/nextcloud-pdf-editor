@@ -9,8 +9,8 @@
 # PDFCRAFT_VERSION and PDFCRAFT_SHA256 together, run it, and commit the result.
 set -euo pipefail
 
-PDFCRAFT_VERSION="0.22.0"
-PDFCRAFT_SHA256="5da6db0d6d0d5ae517e9bb62c39eb57285f8befd81ef6555e9a807ccf5da5954"
+PDFCRAFT_VERSION="0.23.2"
+PDFCRAFT_SHA256="b5e754838b000e4ad1633cfe9f73b268a3a1dc905ffcfbfdbadd530c9358dedb"
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 dest="${repo_root}/pdfcraft"
