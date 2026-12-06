@@ -66,7 +66,7 @@ class PdfCraftController extends Controller
         // so they revalidate rather than being cached indefinitely. Without a
         // validator the browser re-downloads the ~12 MB of models on every
         // visit; answering a matching If-None-Match with 304 lets it skip that.
-        if ($this->request->getHeader('If-None-Match') === $etag) {
+        if (hash_equals($etag, $this->request->getHeader('If-None-Match')) === true) {
             $notModified = new DataResponse(null, Http::STATUS_NOT_MODIFIED);
             $notModified->addHeader('ETag', $etag);
             $notModified->addHeader('Cache-Control', $cacheControl);
