@@ -1,3 +1,9 @@
+## [1.4.1](https://github.com/ashcoft/nextcloud-pdf-editor/compare/v1.4.0...v1.4.1) (2026-12-06)
+
+### Bug Fixes
+
+* **psalm:** compare If-None-Match with hash_equals() ([944c0ce](https://github.com/ashcoft/nextcloud-pdf-editor/commit/944c0ce1f162386ab71291d90dcaa55ff02f8cf4))
+
 # [1.4.0](https://github.com/ashcoft/nextcloud-pdf-editor/compare/v1.3.1...v1.4.0) (2026-12-04)
 
 ### Bug Fixes
