@@ -15,8 +15,8 @@
     "pnpm": ">=10"
   },
   "scripts": {
-    "build": "webpack --mode production",
-    "dev": "webpack --mode development --watch",
+    "build": "bash scripts/ensure-pdfcraft.sh && webpack --mode production",
+    "dev": "bash scripts/ensure-pdfcraft.sh && webpack --mode development --watch",
     "lint": "eslint src/",
     "stylelint": "stylelint 'src/**/*.{vue,css}' 'css/**/*.css'",
     "test": "jest",

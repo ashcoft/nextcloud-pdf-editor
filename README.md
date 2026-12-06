@@ -60,7 +60,7 @@ lib/               PHP backend
   Controller/      HTTP endpoints (pages, files, bundle, admin settings)
   Listener/        Load the front end
   Service/         File resolution, recent documents, the vendored bundle
-pdfcraft/          Vendored PdfCraft web build (fetched and committed)
+pdfcraft/          Vendored PdfCraft web build (generated, not committed)
 scripts/           fetch-pdfcraft.sh: download and verify a pinned release
 src/               Vue 3 front end
   editor/          The bridge to the embedded editor, and format helpers
@@ -99,7 +99,9 @@ PdfCraft is a Rust/WASM application, not a library, so it is integrated by embed
 importing an API:
 
 - `pdfcraft/` holds the vendored web build. `scripts/fetch-pdfcraft.sh` downloads the pinned release
-  and verifies its SHA-256, so the tree can be regenerated and audited.
+  and verifies its SHA-256, so the tree can be regenerated and audited. It is generated, not
+  committed - upstream's web module is larger than GitHub's 100 MB per-file limit - so run
+  `make build` (or that script) after cloning.
 - `PdfCraftController` serves it, and `PdfCraftBundleService` refuses any path that would leave the
   bundle directory.
 - `src/editor/pdfcraftBridge.ts` is the bridge. Unlike an editor with no host API, PdfCraft publishes a
@@ -201,7 +203,7 @@ sync by the `Update workflows` workflow.
 | `e2e` | Playwright against the built bundle |
 | `codeql` | CodeQL for the Actions and TypeScript sources |
 | `version-check` | `appinfo/info.xml` and `package.json` versions agree |
-| `pdfcraft-bundle` | the committed editor bundle matches the pinned PdfCraft release |
+| `pdfcraft-bundle` | the pinned PdfCraft release downloads, verifies, and installs |
 | `release` | semantic-release, then build and attach the app archives |
 | `rector`, `update-nextcloud-ocp`, `pnpm-audit`, `renovate`, `pdfcraft-update` | Scheduled dependency and code maintenance |
 

@@ -61,6 +61,7 @@ while [[ \$# -gt 0 ]]; do
 done
 mkdir -p "\${dest}/pdfcraft-web-${version}"
 printf 'NEW BUNDLE\n' > "\${dest}/pdfcraft-web-${version}/index.html"
+printf 'WASM\n' > "\${dest}/pdfcraft-web-${version}/pdfcraft-web-stub_bg.wasm"
 STUB
 cat > "${work}/bin/mv" <<'STUB'
 #!/usr/bin/env bash
@@ -104,7 +105,14 @@ else
     fail "the new bundle was not installed"
 fi
 
-# 2. An interrupt during the swap restores the previous bundle. Bash runs the
+# 2. The pin the bundle came from is recorded for the Makefile guard.
+if [[ "$(cat "${work}/repo/pdfcraft/.pdfcraft-version" 2>/dev/null)" == "${version}" ]]; then
+    pass "records the fetched pin"
+else
+    fail "the fetched pin was not recorded"
+fi
+
+# 3. An interrupt during the swap restores the previous bundle. Bash runs the
 # EXIT trap on SIGTERM, and it must put the backup back rather than delete the
 # only copy of the live bundle.
 seed_bundle

@@ -16,6 +16,15 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 dest="${repo_root}/pdfcraft"
 url="https://github.com/storytold/pdfcraft/releases/download/v${PDFCRAFT_VERSION}/pdfcraft-web-${PDFCRAFT_VERSION}.zip"
 
+# Two builds in one checkout (a `make build` beside a `pnpm run build`) would
+# race on the swap below: the second rename would move its staging directory
+# into the first bundle instead of replacing it. Serialize them where flock is
+# available; macOS has no flock, and a fetch there is a deliberate one-off.
+if command -v flock >/dev/null 2>&1; then
+    exec 9>"${repo_root}/.pdfcraft.lock"
+    flock -w 600 9 || { echo "ERROR: timed out waiting for another PdfCraft fetch" >&2; exit 1; }
+fi
+
 work="$(mktemp -d)"
 # The staging paths live beside the live bundle rather than under /tmp: the
 # replacement below is a rename, which is only atomic (and cheap) on one
@@ -38,7 +47,7 @@ trap 'cleanup' EXIT
 
 echo "Downloading ${url}"
 # Pin the protocol so a redirect cannot downgrade the download to plain HTTP.
-curl -fsSL --proto '=https' --tlsv1.2 "${url}" -o "${work}/pdfcraft-web.zip"
+curl -fsSL --proto '=https' --tlsv1.2 --connect-timeout 10 --max-time 900 "${url}" -o "${work}/pdfcraft-web.zip"
 
 # `sha256sum` is GNU coreutils; macOS ships `shasum` instead, and a contributor
 # bumping the pin on a Mac should not have to install anything.
@@ -61,11 +70,18 @@ if [[ ! -f "${source}/index.html" ]]; then
     echo "ERROR: the archive does not contain index.html; refusing to replace the bundle" >&2
     exit 1
 fi
+if ! compgen -G "${source}/*_bg.wasm" > /dev/null; then
+    echo "ERROR: the archive contains no *_bg.wasm module; refusing to replace the bundle" >&2
+    exit 1
+fi
 
 # Stage beside the live bundle and swap it in with renames.
 rm -rf "${staged}"
 mkdir -p "${staged}"
 cp -a "${source}/." "${staged}/"
+# Record the pin inside the tree, so the Makefile can tell a stale bundle from
+# the current one. Written before the swap, so it lands with the bundle.
+printf '%s\n' "${PDFCRAFT_VERSION}" > "${staged}/.pdfcraft-version"
 
 # Swap: move the live bundle aside, move the new one in, then drop the old one.
 # If the second move fails, restore the backup so the app keeps its editor.
