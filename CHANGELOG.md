@@ -1,3 +1,10 @@
+## [1.4.2](https://github.com/ashcoft/nextcloud-pdf-editor/compare/v1.4.1...v1.4.2) (2026-12-06)
+
+### Bug Fixes
+
+* **ci:** make the fetched PdfCraft bundle safe to rebuild ([67282df](https://github.com/ashcoft/nextcloud-pdf-editor/commit/67282dff4d3df7ec754e9042568c70a4e52a218e))
+* **ci:** stop committing the PdfCraft bundle ([f91d400](https://github.com/ashcoft/nextcloud-pdf-editor/commit/f91d40070e6581b093c5087f7e3e2d5d0e1fa4c7))
+
 ## [1.4.1](https://github.com/ashcoft/nextcloud-pdf-editor/compare/v1.4.0...v1.4.1) (2026-12-06)
 
 ### Bug Fixes
