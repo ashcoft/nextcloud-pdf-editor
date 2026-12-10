@@ -2,9 +2,6 @@
 
 [![Latest Release](https://img.shields.io/github/v/release/ashcoft/nextcloud-pdf-editor)](https://github.com/ashcoft/nextcloud-pdf-editor/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Nextcloud Version](https://img.shields.io/badge/Nextcloud-34--35-blue)](https://nextcloud.com)
-[![PHP Version](https://img.shields.io/badge/PHP-8.4-purple)](https://php.net)
-[![Node Version](https://img.shields.io/badge/Node-%E2%89%A524-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![Powered by PdfCraft](https://img.shields.io/badge/Powered%20by-PdfCraft-b70228)](https://github.com/storytold/pdfcraft)
 
 [![Node tests](https://img.shields.io/github/actions/workflow/status/ashcoft/nextcloud-pdf-editor/node-test.yml?label=tests)](https://github.com/ashcoft/nextcloud-pdf-editor/actions/workflows/node-test.yml)
