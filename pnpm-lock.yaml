@@ -197,7 +197,7 @@ importers:
         version: 2.6.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@nextcloud/files':
         specifier: ^4.1.1
-        version: 4.2.0(axios@1.21.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        version: 4.2.1(axios@1.21.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@nextcloud/l10n':
         specifier: ^3.4.0
         version: 3.4.1
@@ -1410,8 +1410,8 @@ packages:
     resolution: {integrity: sha512-zIfvKmUGkXpVzRKoXrcO9hkoiKDm65fqNxy/XIbIxrQhZByPq3gDkjBpnu3V5Gs8JdYwa73R8DjzV9oH8HYhIg==}
     engines: {node: ^20 || ^22 || ^24}
 
-  '@nextcloud/files@4.2.0':
-    resolution: {integrity: sha512-Zap9azlItA1kShe/cF5bMtmkNSj3S7ClsticHv+PejALieCoT08RgzZqq8LiASvugWRYyPjP5DmV7ZB/PiSgnQ==}
+  '@nextcloud/files@4.2.1':
+    resolution: {integrity: sha512-LOdNXwOtnTH380631KTPcpOueJYsE3c2hgqC+EG16x04R7PKPn9q3cAzA+cDnTbNuGY8xJfjCkYrOUlznN/0kw==}
     engines: {node: ^24.0.0 || >=26.0.0}
 
   '@nextcloud/initial-state@3.0.0':
@@ -3699,6 +3699,10 @@ packages:
     resolution: {integrity: sha512-vqiC06CuhBTUdZH+RYl8sFrL096vA45Ok5ISO6sE/Mr1jRbGH4Csnhi8f3wKVl7x8mO4Au7Ir9D3Oyv1VYMFJw==}
     engines: {node: '>=12'}
 
+  minimatch@11.0.3:
+    resolution: {integrity: sha512-iny/40PEGkNJQ5/Pv6z3nm6FbRAby32GeZRjCUJk2WnNDbgPSTcdI+DDvLqsgBdD4cD5sMtMheqPPnehCCa8Nw==}
+    engines: {node: 18 || 20 || >=22}
+
   minimatch@11.0.5:
     resolution: {integrity: sha512-snPlVppFcYWfLLFQGhDxUyBcHNtMlWmn3jtj7pEaO+DP8pqL0IvAzXhMYmn1z9ASNtgmwLBdFxSf4tMUB0OTKA==}
     engines: {node: 20 || >=22}
@@ -4066,9 +4070,6 @@ packages:
   path-key@4.0.0:
     resolution: {integrity: sha512-haREypq7xkM7ErfgIyA0z+Bj4AGKlMSdlQE2jvJo6huWD1EdkKYV+G/T4nq0YEF2vgTT8kqMFKo1uHn950r4SQ==}
     engines: {node: '>=12'}
-
-  path-posix@1.0.0:
-    resolution: {integrity: sha512-1gJ0WpNIiYcQydgg3Ed8KzvIqTsDpNwq+cjBCssvBtuTWjEqY1AW+i+OepiEMqDCzyro9B2sLAe4RBPajMYFiA==}
 
   path-scurry@1.11.1:
     resolution: {integrity: sha512-Xa4Nw17FS9ApQFJ9umLiJS4orGjm7ZzwUrwamcGQuHSzDyth9boKDaycYdDcZDuqYATXw4HFXgaqWTctW/v1HA==}
@@ -4874,8 +4875,8 @@ packages:
   web-worker@1.5.0:
     resolution: {integrity: sha512-RiMReJrTAiA+mBjGONMnjVDP2u3p9R1vkcGz6gDIrOMT3oGuYwX2WRMYI9ipkphSuE5XKEhydbhNEJh4NY9mlw==}
 
-  webdav@5.11.0:
-    resolution: {integrity: sha512-DbUS8rHvWse55EiHM0q5q1z3eVRCLWW7Va7mUqA2/JJdQHIew4Op2HTglHkBJDOAVrQeQf0I+REUJkIrYqtL+w==}
+  webdav@5.12.0:
+    resolution: {integrity: sha512-xwWtYNRaOS1fu7tenc0liSmuEemwydzyFCxwnBxcWThIqQ6SldT6XNhaJAWewIz6uBIA84GdR402fCEe/ZfuzA==}
     engines: {node: '>=14'}
 
   webidl-conversions@7.0.0:
@@ -6346,7 +6347,7 @@ snapshots:
       '@types/semver': 7.8.0
       semver: 7.8.6
 
-  '@nextcloud/files@4.2.0(axios@1.21.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)':
+  '@nextcloud/files@4.2.1(axios@1.21.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)':
     dependencies:
       '@nextcloud/auth': 2.6.0
       '@nextcloud/axios': 2.6.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
@@ -6360,7 +6361,7 @@ snapshots:
       is-svg: 6.1.0
       p-queue: 10.0.0
       typescript-event-target: 1.1.2
-      webdav: 5.11.0
+      webdav: 5.12.0
     transitivePeerDependencies:
       - axios
       - debug
@@ -6391,7 +6392,7 @@ snapshots:
       '@nextcloud/initial-state': 3.0.0
       is-svg: 6.1.0
     optionalDependencies:
-      '@nextcloud/files': 4.2.0(axios@1.21.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@nextcloud/files': 4.2.1(axios@1.21.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
 
   '@nextcloud/typings@1.10.0':
     dependencies:
@@ -8866,6 +8867,11 @@ snapshots:
 
   mimic-fn@4.0.0: {}
 
+  minimatch@11.0.3:
+    dependencies:
+      '@isaacs/nonrecursive-glob-match': 1.1.0
+      brace-expansion: 5.0.12
+
   minimatch@11.0.5:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
@@ -9082,8 +9088,6 @@ snapshots:
   path-key@3.1.1: {}
 
   path-key@4.0.0: {}
-
-  path-posix@1.0.0: {}
 
   path-scurry@1.11.1:
     dependencies:
@@ -9872,7 +9876,7 @@ snapshots:
 
   web-worker@1.5.0: {}
 
-  webdav@5.11.0:
+  webdav@5.12.0:
     dependencies:
       '@buttercup/fetch': 0.2.1
       '@nodable/entities': 3.1.0
@@ -9883,10 +9887,9 @@ snapshots:
       hot-patcher: 2.0.1
       layerr: 3.0.0
       md5: 2.3.0
-      minimatch: 11.0.5
+      minimatch: 11.0.3
       nested-property: 4.0.0
       node-fetch: 3.3.2
-      path-posix: 1.0.0
       url-join: 5.2.0
       url-parse: 1.5.10
 
