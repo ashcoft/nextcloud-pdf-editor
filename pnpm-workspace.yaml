@@ -11,12 +11,18 @@ minimumReleaseAge: 0
 # pick core 8, and jest stops stripping TypeScript.
 overrides:
   '@babel/core': '^8.0.0'
+  cross-spawn@>=7.0.0 <7.1.1: ^7.1.1
+  fast-xml-parser@<=5.12.0: ^5.12.1
+  glob@<=14.0.5: ^14.0.6
   # Security: minimatch < 11.0.1 has a globparts amplification DoS
   # (GHSA-g3hv-75wg-m249). Only the 11.x line is patched, and the consumers
   # that pull it in (webdav, glob, eslint, test-exclude) pin ^9/^10, so the
   # range is lifted to the patched line. They use only the APIs 11 keeps
   # (Minimatch, minimatch(), GLOBSTAR, escape, unescape), so the lift is safe.
-  'minimatch@<11.0.1': '^11.0.1'
+  'minimatch@<11.0.1': ^11.0.8
+  minimatch@>=7.4.0 <=11.0.7: ^11.0.8
+  terser@>=5.0.0 <5.51.3: ^5.51.3
+  ws@>=8.0.0 <8.23.0: ^8.23.0
 
 # allowBuilds replaces onlyBuiltDependencies/ignoredBuiltDependencies, and
 # strictDepBuilds now defaults to true, so a skipped build fails the install.
