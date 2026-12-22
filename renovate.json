@@ -48,6 +48,17 @@
         "cimg/php"
       ],
       "allowedVersions": "/^8\\.4/"
+    },
+    {
+      "description": "cross-spawn and glob appear here only as security override selectors in pnpm-workspace.yaml. Renovate reads the selector as a dependency and proposes bumping the override value across a major (cross-spawn 8, glob 15), which would force that major on every consumer of the override. Majors need a deliberate migration.",
+      "matchPackageNames": [
+        "cross-spawn",
+        "glob"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
     }
   ],
   "composer": {
