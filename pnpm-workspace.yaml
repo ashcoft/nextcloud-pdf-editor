@@ -20,10 +20,10 @@ overrides:
   # Security: cross-spawn < 7.1.1 lets a crafted command string bypass the
   # argument escaping (GHSA, critical). 7.1.1 is a patch on the 7.x line, so
   # every consumer (execa, foreground-child, jest, webpack) keeps its API.
-  'cross-spawn@<7.1.1': '^7.1.1'
+  'cross-spawn@>=7 <7.1.1': '^7.1.1'
   # Security: fast-xml-parser < 5.12.1 (GHSA) and terser < 5.51.3 (GHSA) are
   # patch releases on the line already in use.
-  'fast-xml-parser@<5.12.1': '^5.12.1'
+  'fast-xml-parser@>=5 <5.12.1': '^5.12.1'
   'terser@<5.51.3': '^5.51.3'
   # Security: glob >= 9.0.0 and <= 14.0.5 is affected (GHSA). Scoped to 9.x and
   # above, which covers the jest, js-beautify and test-exclude copies. The
@@ -31,7 +31,7 @@ overrides:
   # affected range and are left alone.
   'glob@>=9 <14.0.6': '^14.0.6'
   # Security: ws < 8.23.0 (GHSA) is a patch release on the 8.x line.
-  'ws@<8.23.0': '^8.23.0'
+  'ws@>=8 <8.23.0': '^8.23.0'
 
 # allowBuilds replaces onlyBuiltDependencies/ignoredBuiltDependencies, and
 # strictDepBuilds now defaults to true, so a skipped build fails the install.
