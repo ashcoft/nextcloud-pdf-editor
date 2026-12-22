@@ -1,3 +1,11 @@
+# [1.7.0](https://github.com/ashcoft/nextcloud-pdf-editor/compare/v1.6.0...v1.7.0) (2026-12-22)
+
+### Bug Fixes
+
+* **deps:** lift pnpm overrides to patched releases ([63993ae](https://github.com/ashcoft/nextcloud-pdf-editor/commit/63993ae5bd360cfc8aca3c6367ab635f8c28f30a))
+* **deps:** scope the new override selectors to their major line ([8a487f4](https://github.com/ashcoft/nextcloud-pdf-editor/commit/8a487f4f1fa668f24772bebe60ce46fcfe2036c3))
+* **deps:** update dependency @nextcloud/l10n to v4 ([8fc6bd4](https://github.com/ashcoft/nextcloud-pdf-editor/commit/8fc6bd42314f0396fda3bd756451cd8fa9f23253))
+
 # [1.6.0](https://github.com/ashcoft/nextcloud-pdf-editor/compare/v1.5.0...v1.6.0) (2026-12-20)
 
 ### Bug Fixes
