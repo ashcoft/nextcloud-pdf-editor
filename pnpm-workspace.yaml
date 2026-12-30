@@ -16,7 +16,7 @@ overrides:
   # that pull it in (webdav, glob, eslint, test-exclude) pin ^9/^10, so the
   # range is lifted to the patched line. They use only the APIs 11 keeps
   # (Minimatch, minimatch(), GLOBSTAR, escape, unescape), so the lift is safe.
-  'minimatch@<11.0.8': '^11.0.8'
+  'minimatch@<11.0.25': '^11.0.31'
   # Security: cross-spawn < 7.1.1 lets a crafted command string bypass the
   # argument escaping (GHSA, critical). 7.1.1 is a patch on the 7.x line, so
   # every consumer (execa, foreground-child, jest, webpack) keeps its API.
