@@ -1,3 +1,9 @@
+# [1.8.0](https://github.com/ashcoft/nextcloud-pdf-editor/compare/v1.7.0...v1.8.0) (2027-01-01)
+
+### Bug Fixes
+
+* **deps:** raise glob, minimatch, glob-match, ws and js-yaml pins ([#234](https://github.com/ashcoft/nextcloud-pdf-editor/issues/234)) ([7aac90e](https://github.com/ashcoft/nextcloud-pdf-editor/commit/7aac90e5acc14f41819d3ac3248c18e89cfec03b))
+
 # [1.7.0](https://github.com/ashcoft/nextcloud-pdf-editor/compare/v1.6.0...v1.7.0) (2026-12-22)
 
 ### Bug Fixes
