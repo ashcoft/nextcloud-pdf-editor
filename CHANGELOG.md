@@ -1,3 +1,9 @@
+# [1.9.0](https://github.com/ashcoft/nextcloud-pdf-editor/compare/v1.8.0...v1.9.0) (2027-01-02)
+
+### Bug Fixes
+
+* **deps:** update vue-dependencies to v3.5.49 ([6b40273](https://github.com/ashcoft/nextcloud-pdf-editor/commit/6b402734875142d38f7f2a20d06cdf5ab789cab4))
+
 # [1.8.0](https://github.com/ashcoft/nextcloud-pdf-editor/compare/v1.7.0...v1.8.0) (2027-01-01)
 
 ### Bug Fixes
