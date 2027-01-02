@@ -190,7 +190,7 @@ overrides:
   terser@<5.51.3: ^5.51.3
   glob@>=9 <15.0.14: ^15.0.20
   ws@>=8 <8.23.4: ^8.23.4
-  js-yaml@^3: 3.16.0
+  js-yaml@^3: 3.16.1
   js-yaml@^4: 4.3.3
 
 patchedDependencies:
@@ -3552,8 +3552,8 @@ packages:
   js-tokens@9.0.1:
     resolution: {integrity: sha512-mxa9E9ITFOt0ban3j6L5MpjwegGz6lBQmM1IJkWeBZGcMxto50+eWdjC/52xDbS2vy0k7vIMK0Fe2wfL9OQSpQ==}
 
-  js-yaml@3.16.0:
-    resolution: {integrity: sha512-LRD8aPHLsL9AJnm73ko4IFfpVF0DFc8kFJzE5H9Rbhr2jhPQvnp59Vjfk7tixDRzX6tuXnBE31JUiSmYzVEn8Q==}
+  js-yaml@3.16.1:
+    resolution: {integrity: sha512-GchxiaprixHMafHAfgVFV6IL6jG4g0WdtCtbXh1RmTrqKuCsvvnbmnHAIxjrcq2n5XM3vpU5RBrFKpR1aZlgCw==}
     hasBin: true
 
   js-yaml@4.3.3:
@@ -6109,7 +6109,7 @@ snapshots:
       camelcase: 5.3.1
       find-up: 4.1.0
       get-package-type: 0.1.0
-      js-yaml: 3.16.0
+      js-yaml: 3.16.1
       resolve-from: 5.0.0
 
   '@istanbuljs/schema@0.1.6': {}
@@ -8684,7 +8684,7 @@ snapshots:
 
   js-tokens@9.0.1: {}
 
-  js-yaml@3.16.0:
+  js-yaml@3.16.1:
     dependencies:
       argparse: 1.0.10
       esprima: 4.0.1
