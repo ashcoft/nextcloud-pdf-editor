@@ -191,7 +191,7 @@ overrides:
   glob@>=9 <15.0.14: ^15.0.20
   ws@>=8 <8.23.4: ^8.23.4
   js-yaml@^3: 3.16.1
-  js-yaml@^4: 4.3.3
+  js-yaml@^4: 5.7.0
 
 patchedDependencies:
   deepmerge@4.3.1: dc34ed511d2dc9da327749396152d97d4a27f02541d8ba50b414a4852e4f84a7
@@ -335,7 +335,7 @@ importers:
         version: 5.114.5(postcss@8.5.35)(webpack-cli@8.0.0)
       webpack-cli:
         specifier: ^8.0.0
-        version: 8.0.0(js-yaml@4.3.3)(json5@2.2.3)(webpack@5.114.5)
+        version: 8.0.0(js-yaml@5.7.0)(json5@2.2.3)(webpack@5.114.5)
 
 packages:
 
@@ -2366,9 +2366,6 @@ packages:
   argparse@1.0.10:
     resolution: {integrity: sha512-o5Roy6tNG4SL/FOkCAN6RzjiakZS25RLYFrcMttJqbdd8BWrnA+fGz57iN5Pb06pvBGvl5gQ0B48dJlslXvoTg==}
 
-  argparse@2.0.1:
-    resolution: {integrity: sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==}
-
   argparse@3.0.4:
     resolution: {integrity: sha512-fwWK3Zq22l4XJJjx5mcBHGikIk+hJqO+32dPm0Jur7+rtG5x1scOjSfdT9ZKeWHPpsya/l0HHK4tDImBkTrtvA==}
 
@@ -3556,12 +3553,12 @@ packages:
     resolution: {integrity: sha512-GchxiaprixHMafHAfgVFV6IL6jG4g0WdtCtbXh1RmTrqKuCsvvnbmnHAIxjrcq2n5XM3vpU5RBrFKpR1aZlgCw==}
     hasBin: true
 
-  js-yaml@4.3.3:
-    resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
-    hasBin: true
-
   js-yaml@5.5.0:
     resolution: {integrity: sha512-paNr4LFIFPjeeSmwNYdrb8FafLLG/Cr2Af3GjbsHJ5CxIjH4r0c2emlmRdAtpPAieP1gRVzk6buBbVP5gBMGAg==}
+    hasBin: true
+
+  js-yaml@5.7.0:
+    resolution: {integrity: sha512-CA3rknHSGShsUUTKqxYOFiED5LyEVufr5trNeTW7N3Ex+blpzZ4q7z0Ltqal0mZBoJYpWr++A89Rz6JSTPTaEg==}
     hasBin: true
 
   jsdom@26.1.0:
@@ -4877,7 +4874,7 @@ packages:
     hasBin: true
     peerDependencies:
       '@bomb.sh/tab': ~0.0.22
-      js-yaml: 4.3.3
+      js-yaml: 5.7.0
       json5: ^2.2.3
       toml: ^3.0.0 || ^4.0.0 || ^5.0.0
       webpack: ^5.112.0
@@ -7333,8 +7330,6 @@ snapshots:
     dependencies:
       sprintf-js: 1.0.3
 
-  argparse@2.0.1: {}
-
   argparse@3.0.4: {}
 
   argue-cli@3.2.0: {}
@@ -7622,7 +7617,7 @@ snapshots:
     dependencies:
       env-paths: 2.2.1
       import-fresh: 3.3.1
-      js-yaml: 4.3.3
+      js-yaml: 5.7.0
       parse-json: 5.2.0
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
@@ -8689,11 +8684,11 @@ snapshots:
       argparse: 1.0.10
       esprima: 4.0.1
 
-  js-yaml@4.3.3:
-    dependencies:
-      argparse: 2.0.1
-
   js-yaml@5.5.0:
+    dependencies:
+      argparse: 3.0.4
+
+  js-yaml@5.7.0:
     dependencies:
       argparse: 3.0.4
 
@@ -9833,7 +9828,7 @@ snapshots:
 
   webidl-conversions@7.0.0: {}
 
-  webpack-cli@8.0.0(js-yaml@4.3.3)(json5@2.2.3)(webpack@5.114.5):
+  webpack-cli@8.0.0(js-yaml@5.7.0)(json5@2.2.3)(webpack@5.114.5):
     dependencies:
       '@discoveryjs/json-ext': 1.1.0
       commander: 15.1.0
@@ -9841,7 +9836,7 @@ snapshots:
       webpack: 5.114.5(postcss@8.5.35)(webpack-cli@8.0.0)
       webpack-merge: 6.0.1
     optionalDependencies:
-      js-yaml: 4.3.3
+      js-yaml: 5.7.0
       json5: 2.2.3
 
   webpack-merge@6.0.1:
@@ -9871,7 +9866,7 @@ snapshots:
       watchpack: 2.6.4
       webpack-sources: 3.8.1
     optionalDependencies:
-      webpack-cli: 8.0.0(js-yaml@4.3.3)(json5@2.2.3)(webpack@5.114.5)
+      webpack-cli: 8.0.0(js-yaml@5.7.0)(json5@2.2.3)(webpack@5.114.5)
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@napi-rs/image'
